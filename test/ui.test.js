@@ -188,7 +188,8 @@ test('HTML define a superfície acessível e assets locais sem código inline', 
 });
 
 test('cliente usa DOM seguro, polling sequencial e cobre terminação', async () => {
-  const source = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+  const source = (await readFile(new URL('../public/app.js', import.meta.url), 'utf8'))
+    .replace(/\r\n/g, '\n');
   const css = await readFile(new URL('../public/styles.css', import.meta.url), 'utf8');
 
   assert.match(source, /fetch\(['"]\/api\/services['"]/);
