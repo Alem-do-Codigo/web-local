@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="__WEBLOCAL_CSRF__">
+  <title>WebLocal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <p class="eyebrow">Ambiente local</p>
+      <h1 id="dashboard-title" tabindex="-1">WebLocal</h1>
+      <p>Todos os serviços locais num só painel.</p>
+    </div>
+    <div class="header-tools">
+      <div class="summary" aria-live="polite">
+        <span><strong id="service-count">—</strong> <span id="service-count-label">serviços</span></span>
+        <span id="refresh-state">A preparar pesquisa…</span>
+      </div>
+      <button class="button button-primary" id="refresh-button" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Atualizar</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading" class="visually-hidden">Serviços locais</h2>
+      <div id="table-region" class="table-region" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Página</th>
+              <th scope="col">URL</th>
+              <th scope="col">Porta</th>
+              <th scope="col">Processo / PID</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="actions-heading">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="services-body"></tbody>
+        </table>
+      </div>
+      <div id="surface-state" class="surface-state" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="terminate-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-content">
+      <p class="eyebrow">Confirmar ação</p>
+      <h2 id="dialog-title">Terminar serviço</h2>
+      <p id="dialog-description">O processo local será terminado.</p>
+      <dl class="dialog-details">
+        <div><dt>Processo</dt><dd id="dialog-process">—</dd></div>
+        <div><dt>PID</dt><dd id="dialog-pid">—</dd></div>
+        <div><dt>Porta</dt><dd id="dialog-port">—</dd></div>
+      </dl>
+      <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" id="dialog-cancel" type="button">Cancelar</button>
+        <button class="button button-danger" id="dialog-confirm" type="button">Terminar</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

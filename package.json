@@ -1,0 +1,25 @@
+{
+  "name": "web-local",
+  "version": "0.1.0",
+  "description": "Todos os serviços locais num só painel.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/web-local.js",
+    "test": "node --test"
+  },
+  "bin": {
+    "web-local": "bin/web-local.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "README.md",
+    "CHANGELOG.md",
+    "package.json"
+  ]
+}
