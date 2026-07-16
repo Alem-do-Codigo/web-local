@@ -30,6 +30,13 @@ npm install --global @alemdocodigo/web-local
 web-local
 ```
 
+Ajuda e versão:
+
+```powershell
+web-local --help
+web-local --version
+```
+
 Durante o desenvolvimento deste repositório:
 
 ```powershell
