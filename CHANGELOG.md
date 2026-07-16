@@ -18,3 +18,4 @@
   revalidação, terminação, servidor, CSRF e interface.
 - Pacote npm sem dependências de runtime, com comando `web-local`, suporte a
   Node.js 20+ e distribuição limitada aos ficheiros necessários.
+- Licença MIT e metadados npm ligados ao repositório oficial.

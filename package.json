@@ -3,7 +3,15 @@
   "version": "0.1.0",
   "description": "Todos os serviços locais num só painel.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alem-do-Codigo/web-local.git"
+  },
+  "homepage": "https://github.com/Alem-do-Codigo/web-local#readme",
+  "bugs": {
+    "url": "https://github.com/Alem-do-Codigo/web-local/issues"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -20,6 +28,7 @@
     "public",
     "README.md",
     "CHANGELOG.md",
+    "LICENSE",
     "package.json"
   ]
 }
