@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ordenação ascendente e descendente das colunas Página e Porta.
+
 ## 0.1.2
 
 - Estabilização do teste de scans concorrentes nos runners Node.js 24.

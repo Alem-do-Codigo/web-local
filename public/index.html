@@ -35,9 +35,17 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Página</th>
+              <th id="title-heading" scope="col" aria-sort="none">
+                <button class="sort-button" type="button" data-sort-key="title">
+                  <span>Página</span><span class="sort-indicator" aria-hidden="true">↕</span>
+                </button>
+              </th>
               <th scope="col">URL</th>
-              <th scope="col">Porta</th>
+              <th id="port-heading" scope="col" aria-sort="none">
+                <button class="sort-button" type="button" data-sort-key="port">
+                  <span>Porta</span><span class="sort-indicator" aria-hidden="true">↕</span>
+                </button>
+              </th>
               <th scope="col">Processo / PID</th>
               <th scope="col">Estado</th>
               <th scope="col" class="actions-heading">Ações</th>

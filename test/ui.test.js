@@ -103,6 +103,33 @@ test('desativa ações quando faltam dados seguros e aceita estado transitório'
   assert.equal(view.canTerminate, false);
 });
 
+test('ordena serviços por página e porta sem alterar a lista original', () => {
+  assert.equal(typeof app.sortServices, 'function');
+  assert.equal(typeof app.nextSort, 'function');
+
+  const services = [
+    { title: 'Zeta', port: 3000 },
+    { title: 'Álgebra', port: 80 },
+    { title: 'Beta', port: 5173 },
+  ];
+
+  assert.deepEqual(
+    app.sortServices(services, { key: 'title', direction: 'asc' }).map(({ title }) => title),
+    ['Álgebra', 'Beta', 'Zeta'],
+  );
+  assert.deepEqual(
+    app.sortServices(services, { key: 'port', direction: 'desc' }).map(({ port }) => port),
+    [5173, 3000, 80],
+  );
+  assert.deepEqual(services.map(({ title }) => title), ['Zeta', 'Álgebra', 'Beta']);
+  assert.deepEqual(app.nextSort({ key: null, direction: 'asc' }, 'title'), {
+    key: 'title', direction: 'asc',
+  });
+  assert.deepEqual(app.nextSort({ key: 'title', direction: 'asc' }, 'title'), {
+    key: 'title', direction: 'desc',
+  });
+});
+
 test('recupera o foco do botão substituído pela atualização da tabela', () => {
   assert.equal(typeof app.restoreFocusTarget, 'function');
 
@@ -178,6 +205,8 @@ test('HTML define a superfície acessível e assets locais sem código inline', 
   assert.match(html, /<h1 id="dashboard-title" tabindex="-1">WebLocal<\/h1>/);
   assert.match(html, /Todos os serviços locais num só painel\./);
   assert.match(html, /Página[\s\S]*URL[\s\S]*Porta[\s\S]*Processo \/ PID[\s\S]*Estado[\s\S]*Ações/);
+  assert.match(html, /<th[^>]*id="title-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="title"/);
+  assert.match(html, /<th[^>]*id="port-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="port"/);
   assert.match(html, /<dialog[^>]*id="terminate-dialog"/);
   assert.match(html, /<script type="module" src="\/app\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);

@@ -76,6 +76,28 @@ export function serviceViewModel(service = {}, statusOverride = null) {
   };
 }
 
+export function nextSort(current, key) {
+  return {
+    key,
+    direction: current?.key === key && current.direction === 'asc' ? 'desc' : 'asc',
+  };
+}
+
+export function sortServices(services, sort) {
+  if (!['title', 'port'].includes(sort?.key)) return [...services];
+  const direction = sort.direction === 'desc' ? -1 : 1;
+
+  return [...services].sort((left, right) => {
+    if (sort.key === 'port') return direction * (Number(left.port) - Number(right.port));
+    const leftTitle = serviceViewModel(left).title;
+    const rightTitle = serviceViewModel(right).title;
+    return direction * leftTitle.localeCompare(rightTitle, 'pt-PT', {
+      numeric: true,
+      sensitivity: 'base',
+    });
+  });
+}
+
 const POLL_DELAY = 5_000;
 
 const element = (tag, className, text) => {
@@ -92,6 +114,7 @@ function startApp() {
   const refreshState = document.querySelector('#refresh-state');
   const refreshButton = document.querySelector('#refresh-button');
   const refreshSpinner = refreshButton.querySelector('.spinner');
+  const sortButtons = Array.from(document.querySelectorAll('[data-sort-key]'));
   const messages = document.querySelector('#messages');
   const tableRegion = document.querySelector('#table-region');
   const tableBody = document.querySelector('#services-body');
@@ -115,6 +138,7 @@ function startApp() {
   let pendingTermination = null;
   let terminationPending = false;
   let returnFocus = null;
+  let sort = { key: null, direction: 'asc' };
   const transientStatuses = new Map();
 
   const makeButton = (label, action) => {
@@ -225,7 +249,7 @@ function startApp() {
   }
 
   function renderRows() {
-    const nextRows = services.map(makeRow);
+    const nextRows = sortServices(services, sort).map(makeRow);
     const nextKeys = new Set(nextRows.map((row) => row.dataset.key));
     const currentRows = Array.from(tableBody.children);
     const currentByKey = new Map(currentRows.map((row) => [row.dataset.key, row]));
@@ -256,6 +280,20 @@ function startApp() {
         }
       }
       tableBody.append(current);
+    }
+  }
+
+  function renderSort() {
+    for (const button of sortButtons) {
+      const active = button.dataset.sortKey === sort.key;
+      const direction = active ? sort.direction : null;
+      const heading = button.closest('th');
+      heading?.setAttribute('aria-sort', direction === 'asc'
+        ? 'ascending'
+        : direction === 'desc' ? 'descending' : 'none');
+      button.querySelector('.sort-indicator').textContent = direction === 'asc'
+        ? '↑'
+        : direction === 'desc' ? '↓' : '↕';
     }
   }
 
@@ -428,12 +466,20 @@ function startApp() {
   }
 
   refreshButton.addEventListener('click', () => refreshServices());
+  for (const button of sortButtons) {
+    button.addEventListener('click', () => {
+      sort = nextSort(sort, button.dataset.sortKey);
+      renderSort();
+      renderRows();
+    });
+  }
   dialogCancel.addEventListener('click', closeDialog);
   dialogConfirm.addEventListener('click', terminateService);
   dialog.addEventListener('cancel', (event) => {
     if (terminationPending) event.preventDefault();
   });
   dialog.addEventListener('close', restoreDialogFocus);
+  renderSort();
   refreshServices();
 }
 
