@@ -6,7 +6,7 @@ O WebLocal (`@alemdocodigo/web-local`) deteta serviços HTTP/HTTPS em portas loc
 num painel e permite abrir cada página no navegador. A terminação só fica
 disponível para processos reconhecidos como servidores de desenvolvimento.
 
-> Versão `0.1.1`, distribuída sob licença MIT.
+> Versão `0.1.2`, distribuída sob licença MIT.
 
 ## Requisitos
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Estabilização do teste de scans concorrentes nos runners Node.js 24.
+
 ## 0.1.1
 
 - Opções de CLI `--help`/`-h` e `--version`/`-v`.
