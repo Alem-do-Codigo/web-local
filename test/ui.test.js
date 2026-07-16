@@ -204,7 +204,8 @@ test('HTML define a superfície acessível e assets locais sem código inline', 
   assert.match(html, /<meta name="csrf-token" content="__WEBLOCAL_CSRF__">/);
   assert.match(html, /<h1 id="dashboard-title" tabindex="-1">WebLocal<\/h1>/);
   assert.match(html, /Todos os serviços locais num só painel\./);
-  assert.match(html, /Página[\s\S]*URL[\s\S]*Porta[\s\S]*Processo \/ PID[\s\S]*Estado[\s\S]*Ações/);
+  assert.match(html, /Página[\s\S]*URL[\s\S]*Porta[\s\S]*Processo[\s\S]*PID[\s\S]*Estado[\s\S]*Ações/);
+  assert.doesNotMatch(html, /<th[^>]*>Processo \/ PID<\/th>/);
   assert.match(html, /<th[^>]*id="title-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="title"/);
   assert.match(html, /<th[^>]*id="port-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="port"/);
   assert.match(html, /<dialog[^>]*id="terminate-dialog"/);

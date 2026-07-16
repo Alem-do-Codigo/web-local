@@ -233,7 +233,8 @@ function startApp() {
     const url = element('span', 'url-text', view.url);
     url.title = view.url;
     const port = element('span', 'port-text', view.port);
-    const process = element('span', null, view.processLabel);
+    const process = element('span', null, view.processName);
+    const pid = element('span', 'port-text', view.pid == null ? '—' : String(view.pid));
     const statusCell = makeCell('Estado', statusNode(view));
     statusCell.classList.add('status-cell');
 
@@ -241,7 +242,8 @@ function startApp() {
       makeCell('Página', title),
       makeCell('URL', url),
       makeCell('Porta', port),
-      makeCell('Processo / PID', process),
+      makeCell('Processo', process),
+      makeCell('PID', pid),
       statusCell,
       makeCell('Ações', makeActions(view, service.id, rowKey)),
     );
