@@ -1,6 +1,6 @@
 {
   "name": "@alemdocodigo/web-local",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Todos os serviços locais num só painel.",
   "type": "module",
   "license": "MIT",
