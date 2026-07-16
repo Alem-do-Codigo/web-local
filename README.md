@@ -6,8 +6,7 @@ O WebLocal (`web-local`) deteta serviços HTTP/HTTPS em portas locais, mostra-os
 num painel e permite abrir cada página no navegador. A terminação só fica
 disponível para processos reconhecidos como servidores de desenvolvimento.
 
-> Estado inicial: versão `0.1.0`, ainda não publicada no npm e distribuída como
-> `UNLICENSED`.
+> Versão `0.1.0`, distribuída sob licença MIT.
 
 ## Requisitos
 
@@ -102,3 +101,7 @@ Estes são endpoints internos do painel, não uma API pública:
 npm test
 npm pack --dry-run
 ```
+
+## Licença
+
+[MIT](LICENSE) © 2026 Além do Código LDA.
