@@ -30,6 +30,13 @@ npm install --global @alemdocodigo/web-local
 web-local
 ```
 
+Ajuda e versão:
+
+```powershell
+web-local --help
+web-local --version
+```
+
 Durante o desenvolvimento deste repositório:
 
 ```powershell
@@ -101,6 +108,12 @@ Estes são endpoints internos do painel, não uma API pública:
 npm test
 npm pack --dry-run
 ```
+
+## Publicação
+
+Ao publicar uma GitHub Release, o workflow `publish.yml` testa e publica a
+versão definida em `package.json` no npm através de Trusted Publishing (OIDC).
+O workflow não usa tokens npm persistentes.
 
 ## Licença
 
