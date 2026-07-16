@@ -109,6 +109,12 @@ npm test
 npm pack --dry-run
 ```
 
+## Publicação
+
+Ao publicar uma GitHub Release, o workflow `publish.yml` testa e publica a
+versão definida em `package.json` no npm através de Trusted Publishing (OIDC).
+O workflow não usa tokens npm persistentes.
+
 ## Licença
 
 [MIT](LICENSE) © 2026 Além do Código LDA.
