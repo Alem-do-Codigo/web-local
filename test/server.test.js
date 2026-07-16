@@ -237,9 +237,16 @@ test('partilha apenas scans concorrentes e liberta o single-flight após sucesso
   });
   context.after(() => closeServer(server));
   const { port } = server.address();
+  let requestCalls = 0;
+  let markRequestsStarted;
+  const requestsStarted = new Promise((resolve) => { markRequestsStarted = resolve; });
+  server.on('request', () => {
+    requestCalls += 1;
+    if (requestCalls === 3) markRequestsStarted();
+  });
 
   const concurrent = [secureGet(port), secureGet(port), secureGet(port)];
-  while (discoveryCalls === 0) await new Promise((resolve) => setImmediate(resolve));
+  await requestsStarted;
   const callsDuringFlight = discoveryCalls;
   release();
   const concurrentResponses = await Promise.all(concurrent);
