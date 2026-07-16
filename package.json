@@ -1,5 +1,5 @@
 {
-  "name": "web-local",
+  "name": "@alemdocodigo/web-local",
   "version": "0.1.0",
   "description": "Todos os serviços locais num só painel.",
   "type": "module",

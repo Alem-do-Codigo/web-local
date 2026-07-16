@@ -2,6 +2,8 @@
 
 ## 0.1.0
 
+- Publicação npm sob o scope `@alemdocodigo/web-local`; o comando instalado
+  mantém-se `web-local`.
 - Descoberta de listeners no Windows, macOS e Linux, com enriquecimento seguro
   dos dados do processo.
 - Probing HTTP/HTTPS em loopback com timeout, limite de resposta e deteção de
