@@ -2,7 +2,7 @@
 
 **Todos os serviços locais num só painel.**
 
-O WebLocal (`web-local`) deteta serviços HTTP/HTTPS em portas locais, mostra-os
+O WebLocal (`@alemdocodigo/web-local`) deteta serviços HTTP/HTTPS em portas locais, mostra-os
 num painel e permite abrir cada página no navegador. A terminação só fica
 disponível para processos reconhecidos como servidores de desenvolvimento.
 
@@ -20,13 +20,13 @@ disponível para processos reconhecidos como servidores de desenvolvimento.
 Sem instalação permanente:
 
 ```powershell
-npx web-local
+npx @alemdocodigo/web-local
 ```
 
 Ou com instalação global:
 
 ```powershell
-npm install --global web-local
+npm install --global @alemdocodigo/web-local
 web-local
 ```
 
