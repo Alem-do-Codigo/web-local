@@ -61,7 +61,8 @@ PORT=7444 npm start
 O painel atualiza automaticamente a lista de serviços. Cada linha mostra a
 URL, porta, PID, processo, estado e duas ações:
 
-- Os cabeçalhos **Página** e **Porta** ordenam a lista nos dois sentidos.
+- Os cabeçalhos **Página**, **Porta**, **Processo** e **PID** ordenam a lista
+  nos dois sentidos.
 
 - **Abrir** abre o serviço no navegador.
 - **Terminar** pede confirmação e só é ativado quando o processo pertence ao

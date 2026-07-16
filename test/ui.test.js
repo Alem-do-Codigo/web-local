@@ -103,14 +103,14 @@ test('desativa ações quando faltam dados seguros e aceita estado transitório'
   assert.equal(view.canTerminate, false);
 });
 
-test('ordena serviços por página e porta sem alterar a lista original', () => {
+test('ordena serviços pelas colunas suportadas sem alterar a lista original', () => {
   assert.equal(typeof app.sortServices, 'function');
   assert.equal(typeof app.nextSort, 'function');
 
   const services = [
-    { title: 'Zeta', port: 3000 },
-    { title: 'Álgebra', port: 80 },
-    { title: 'Beta', port: 5173 },
+    { title: 'Zeta', port: 3000, processName: 'python', pid: 6784 },
+    { title: 'Álgebra', port: 80, processName: 'wslrelay', pid: 20876 },
+    { title: 'Beta', port: 5173, processName: 'node', pid: 4 },
   ];
 
   assert.deepEqual(
@@ -120,6 +120,15 @@ test('ordena serviços por página e porta sem alterar a lista original', () => 
   assert.deepEqual(
     app.sortServices(services, { key: 'port', direction: 'desc' }).map(({ port }) => port),
     [5173, 3000, 80],
+  );
+  assert.deepEqual(
+    app.sortServices(services, { key: 'processName', direction: 'asc' })
+      .map(({ processName }) => processName),
+    ['node', 'python', 'wslrelay'],
+  );
+  assert.deepEqual(
+    app.sortServices(services, { key: 'pid', direction: 'desc' }).map(({ pid }) => pid),
+    [20876, 6784, 4],
   );
   assert.deepEqual(services.map(({ title }) => title), ['Zeta', 'Álgebra', 'Beta']);
   assert.deepEqual(app.nextSort({ key: null, direction: 'asc' }, 'title'), {
@@ -208,6 +217,8 @@ test('HTML define a superfície acessível e assets locais sem código inline', 
   assert.doesNotMatch(html, /<th[^>]*>Processo \/ PID<\/th>/);
   assert.match(html, /<th[^>]*id="title-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="title"/);
   assert.match(html, /<th[^>]*id="port-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="port"/);
+  assert.match(html, /<th[^>]*id="process-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="processName"/);
+  assert.match(html, /<th[^>]*id="pid-heading"[^>]*aria-sort="none"[\s\S]*data-sort-key="pid"/);
   assert.match(html, /<dialog[^>]*id="terminate-dialog"/);
   assert.match(html, /<script type="module" src="\/app\.js"><\/script>/);
   assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);

@@ -46,8 +46,16 @@
                   <span>Porta</span><span class="sort-indicator" aria-hidden="true">↕</span>
                 </button>
               </th>
-              <th scope="col">Processo</th>
-              <th scope="col">PID</th>
+              <th id="process-heading" scope="col" aria-sort="none">
+                <button class="sort-button" type="button" data-sort-key="processName">
+                  <span>Processo</span><span class="sort-indicator" aria-hidden="true">↕</span>
+                </button>
+              </th>
+              <th id="pid-heading" scope="col" aria-sort="none">
+                <button class="sort-button" type="button" data-sort-key="pid">
+                  <span>PID</span><span class="sort-indicator" aria-hidden="true">↕</span>
+                </button>
+              </th>
               <th scope="col">Estado</th>
               <th scope="col" class="actions-heading">Ações</th>
             </tr>

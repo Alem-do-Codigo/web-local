@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Ordenação ascendente e descendente das colunas Página e Porta.
+- Ordenação ascendente e descendente das colunas Página, Porta, Processo e PID.
 - Colunas separadas para o nome do processo e o PID.
 
 ## 0.1.2

@@ -84,14 +84,23 @@ export function nextSort(current, key) {
 }
 
 export function sortServices(services, sort) {
-  if (!['title', 'port'].includes(sort?.key)) return [...services];
+  if (!['title', 'port', 'processName', 'pid'].includes(sort?.key)) return [...services];
   const direction = sort.direction === 'desc' ? -1 : 1;
 
   return [...services].sort((left, right) => {
-    if (sort.key === 'port') return direction * (Number(left.port) - Number(right.port));
-    const leftTitle = serviceViewModel(left).title;
-    const rightTitle = serviceViewModel(right).title;
-    return direction * leftTitle.localeCompare(rightTitle, 'pt-PT', {
+    if (['port', 'pid'].includes(sort.key)) {
+      const leftNumber = left[sort.key] == null ? null : Number(left[sort.key]);
+      const rightNumber = right[sort.key] == null ? null : Number(right[sort.key]);
+      if (!Number.isFinite(leftNumber) && !Number.isFinite(rightNumber)) return 0;
+      if (!Number.isFinite(leftNumber)) return 1;
+      if (!Number.isFinite(rightNumber)) return -1;
+      return direction * (leftNumber - rightNumber);
+    }
+
+    const field = sort.key === 'title' ? 'title' : 'processName';
+    const leftText = serviceViewModel(left)[field];
+    const rightText = serviceViewModel(right)[field];
+    return direction * leftText.localeCompare(rightText, 'pt-PT', {
       numeric: true,
       sensitivity: 'base',
     });
