@@ -76,6 +76,37 @@ export function serviceViewModel(service = {}, statusOverride = null) {
   };
 }
 
+export function nextSort(current, key) {
+  return {
+    key,
+    direction: current?.key === key && current.direction === 'asc' ? 'desc' : 'asc',
+  };
+}
+
+export function sortServices(services, sort) {
+  if (!['title', 'port', 'processName', 'pid'].includes(sort?.key)) return [...services];
+  const direction = sort.direction === 'desc' ? -1 : 1;
+
+  return [...services].sort((left, right) => {
+    if (['port', 'pid'].includes(sort.key)) {
+      const leftNumber = left[sort.key] == null ? null : Number(left[sort.key]);
+      const rightNumber = right[sort.key] == null ? null : Number(right[sort.key]);
+      if (!Number.isFinite(leftNumber) && !Number.isFinite(rightNumber)) return 0;
+      if (!Number.isFinite(leftNumber)) return 1;
+      if (!Number.isFinite(rightNumber)) return -1;
+      return direction * (leftNumber - rightNumber);
+    }
+
+    const field = sort.key === 'title' ? 'title' : 'processName';
+    const leftText = serviceViewModel(left)[field];
+    const rightText = serviceViewModel(right)[field];
+    return direction * leftText.localeCompare(rightText, 'pt-PT', {
+      numeric: true,
+      sensitivity: 'base',
+    });
+  });
+}
+
 const POLL_DELAY = 5_000;
 
 const element = (tag, className, text) => {
@@ -92,6 +123,7 @@ function startApp() {
   const refreshState = document.querySelector('#refresh-state');
   const refreshButton = document.querySelector('#refresh-button');
   const refreshSpinner = refreshButton.querySelector('.spinner');
+  const sortButtons = Array.from(document.querySelectorAll('[data-sort-key]'));
   const messages = document.querySelector('#messages');
   const tableRegion = document.querySelector('#table-region');
   const tableBody = document.querySelector('#services-body');
@@ -115,6 +147,7 @@ function startApp() {
   let pendingTermination = null;
   let terminationPending = false;
   let returnFocus = null;
+  let sort = { key: null, direction: 'asc' };
   const transientStatuses = new Map();
 
   const makeButton = (label, action) => {
@@ -209,7 +242,8 @@ function startApp() {
     const url = element('span', 'url-text', view.url);
     url.title = view.url;
     const port = element('span', 'port-text', view.port);
-    const process = element('span', null, view.processLabel);
+    const process = element('span', null, view.processName);
+    const pid = element('span', 'port-text', view.pid == null ? '—' : String(view.pid));
     const statusCell = makeCell('Estado', statusNode(view));
     statusCell.classList.add('status-cell');
 
@@ -217,7 +251,8 @@ function startApp() {
       makeCell('Página', title),
       makeCell('URL', url),
       makeCell('Porta', port),
-      makeCell('Processo / PID', process),
+      makeCell('Processo', process),
+      makeCell('PID', pid),
       statusCell,
       makeCell('Ações', makeActions(view, service.id, rowKey)),
     );
@@ -225,7 +260,7 @@ function startApp() {
   }
 
   function renderRows() {
-    const nextRows = services.map(makeRow);
+    const nextRows = sortServices(services, sort).map(makeRow);
     const nextKeys = new Set(nextRows.map((row) => row.dataset.key));
     const currentRows = Array.from(tableBody.children);
     const currentByKey = new Map(currentRows.map((row) => [row.dataset.key, row]));
@@ -256,6 +291,20 @@ function startApp() {
         }
       }
       tableBody.append(current);
+    }
+  }
+
+  function renderSort() {
+    for (const button of sortButtons) {
+      const active = button.dataset.sortKey === sort.key;
+      const direction = active ? sort.direction : null;
+      const heading = button.closest('th');
+      heading?.setAttribute('aria-sort', direction === 'asc'
+        ? 'ascending'
+        : direction === 'desc' ? 'descending' : 'none');
+      button.querySelector('.sort-indicator').textContent = direction === 'asc'
+        ? '↑'
+        : direction === 'desc' ? '↓' : '↕';
     }
   }
 
@@ -428,12 +477,20 @@ function startApp() {
   }
 
   refreshButton.addEventListener('click', () => refreshServices());
+  for (const button of sortButtons) {
+    button.addEventListener('click', () => {
+      sort = nextSort(sort, button.dataset.sortKey);
+      renderSort();
+      renderRows();
+    });
+  }
   dialogCancel.addEventListener('click', closeDialog);
   dialogConfirm.addEventListener('click', terminateService);
   dialog.addEventListener('cancel', (event) => {
     if (terminationPending) event.preventDefault();
   });
   dialog.addEventListener('close', restoreDialogFocus);
+  renderSort();
   refreshServices();
 }
 
